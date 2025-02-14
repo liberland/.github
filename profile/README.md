@@ -30,7 +30,7 @@ These repositories store the code for the Liberland Blockchain, which provides t
 
 Want to know more? Please visit our:
 
-- [Official website](wwww.liberland.org)
+- [Official website](https://liberland.org)
 - [X/Twitter account](https://twitter.com/Liberland_org)
 - [Facebook Page](https://www.facebook.com/liberland)
 - [Subreddit](https://www.reddit.com/r/Liberland)
