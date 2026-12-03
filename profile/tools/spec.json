@@ -1,0 +1,35 @@
+{
+  "headers": [
+    {"id": "law",     "num": "01", "eyebrow": "Legislation & documents", "title": "The law, in the open.",
+     "desc": "The Constitution, laws, regulations and ministry documents, with their full history."},
+    {"id": "chain",   "num": "02", "eyebrow": "Blockchain", "title": "The Liberland Blockchain.",
+     "desc": "Run crypto businesses under Liberland law, within the jurisdiction of Liberland courts."},
+    {"id": "web",     "num": "03", "eyebrow": "Websites", "title": "Built here, live everywhere.",
+     "desc": "Each site has its own repository and publishes itself to GitHub Pages on every push."},
+    {"id": "data",    "num": "04", "eyebrow": "Symbols & data", "title": "Symbols and open data.",
+     "desc": "Official symbols and open datasets, free to reuse."},
+    {"id": "involved","num": "05", "eyebrow": "Get involved", "title": "Help build it.",
+     "desc": "Report a problem, suggest an improvement or help with translations."}
+  ],
+  "cards": [
+    {"id": "constitution", "eyebrow": "Legislation", "title": "Constitution", "desc": "The Constitution of Liberland, from draft to text.", "link": "liberland/Constitution"},
+    {"id": "laws",         "eyebrow": "Legislation", "title": "Laws", "desc": "Interim laws and the laws adopted in referenda.", "link": "liberland/laws"},
+    {"id": "regulations",  "eyebrow": "Legislation", "title": "Regulations", "desc": "Regulations issued under the law of Liberland.", "link": "liberland/Regulations"},
+    {"id": "docs",         "eyebrow": "Documents", "title": "Documents", "desc": "Ministry documents, in many languages.", "link": "liberland/docs"},
+
+    {"id": "node",         "eyebrow": "Rust · Substrate", "title": "Node", "desc": "The Substrate node of the Liberland Network.", "link": "liberland/liberland_substrate"},
+    {"id": "frontend",     "eyebrow": "JavaScript", "title": "Frontend", "desc": "The web frontend for the Liberland Blockchain.", "link": "liberland/liberland_frontend"},
+    {"id": "middleware",   "eyebrow": "Backend", "title": "Middleware", "desc": "The layer between the chain and the apps built on it.", "link": "liberland/liberland-blockchain-middleware"},
+    {"id": "elections",    "eyebrow": "Rust", "title": "Elections", "desc": "Explore Liberland’s on-chain elections.", "link": "liberland/Elections-Explorer"},
+    {"id": "lldpay",       "eyebrow": "PHP · WordPress", "title": "LLD payments", "desc": "A payment gateway that lets WordPress shops accept LLD.", "link": "liberland/LLDPaymentGatewayforWordPress", "full": true},
+
+    {"id": "site",         "eyebrow": "liberland/site", "title": "liberlandlimited.com", "desc": "Membership, community and Danube experiences.", "link": "liberlandlimited.com", "live": true, "full": true},
+    {"id": "votula",       "eyebrow": "liberland/votula", "title": "Votula", "desc": "Liberland’s blockchain and crypto branch.", "link": "votula.ll.land", "live": true},
+    {"id": "fasto",        "eyebrow": "liberland/fasto", "title": "FASTO", "desc": "Formaldehyde-free furniture, renovations, zomes.", "link": "fasto.ll.land", "live": true},
+    {"id": "christmas",    "eyebrow": "liberland/christmas", "title": "Christmas Gala", "desc": "18 December 2026, Le Palais, Prague.", "link": "christmas.ll.land", "live": true},
+    {"id": "anniversary",  "eyebrow": "liberland/anniversary", "title": "12th Anniversary", "desc": "9–12 April 2027, Ark Village, Apatin.", "link": "anniversary.ll.land", "live": true},
+
+    {"id": "assets",       "eyebrow": "CC0", "title": "Symbols", "desc": "Official symbols of the Free Republic of Liberland.", "link": "liberland/assets"},
+    {"id": "data",         "eyebrow": "Open data", "title": "Open data", "desc": "Open datasets about Liberland.", "link": "liberland/data"}
+  ]
+}

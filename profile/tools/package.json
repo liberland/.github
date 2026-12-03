@@ -1,0 +1,14 @@
+{
+  "name": "liberland-profile-graphics",
+  "private": true,
+  "description": "Builds the cards and headings of the github.com/liberland profile",
+  "scripts": {
+    "build": "python3 gen.py spec.json ../assets && node render.js ../assets && python3 build_readme.py spec.json ../README.md"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "playwright": "^1.40.0"
+  }
+}
