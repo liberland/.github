@@ -101,30 +101,31 @@ def card(c, theme, full=False):
     return svg.out()
 
 def card_compact(c, theme, full=False):
-    """Desktop card: same width as card(), shorter and with smaller text. Phones get card()."""
-    t = THEME[theme]; W, H = (1216 if full else 600), 220; P = 34
+    """Desktop card: same width as card(), much shorter, small text. Phones get card()."""
+    t = THEME[theme]; W, H = (1216 if full else 600), 172; P = 28
     svg = SVG(W, H, c['title'], f"{c['desc']} ({c['link']})")
-    svg.raw(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="18" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
-    svg.raw(f'<rect x="{P}" y="32" width="28" height="3.5" rx="1.75" fill="{GOLD}"/>')
-    svg.text(P + 40, 39, c['eyebrow'].upper(), 'LLMono', 500, 17, t['eyebrow'], ls=1.6)
+    svg.raw(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="14" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+    svg.raw(f'<rect x="{P}" y="26" width="22" height="3" rx="1.5" fill="{GOLD}"/>')
+    svg.text(P + 32, 32, c['eyebrow'].upper(), 'LLMono', 500, 15, t['eyebrow'], ls=1.4)
     if c.get('live'):
-        lw = width('LIVE', 'LLMono', 500, 16, 1.6); pw = lw + 48; px = W - P - pw
-        svg.raw(f'<rect x="{px:.1f}" y="19" width="{pw:.1f}" height="32" rx="16" fill="none" stroke="{t["live"]}" stroke-opacity=".6" stroke-width="1.5"/>')
-        svg.raw(f'<circle cx="{px+18:.1f}" cy="35" r="5" fill="{t["live"]}"/>')
-        svg.text(px + 30, 40.5, 'LIVE', 'LLMono', 500, 16, t['live'], ls=1.6)
+        lw = width('LIVE', 'LLMono', 500, 14, 1.4); pw = lw + 40; px = W - P - pw
+        svg.raw(f'<rect x="{px:.1f}" y="14" width="{pw:.1f}" height="28" rx="14" fill="none" stroke="{t["live"]}" stroke-opacity=".6" stroke-width="1.5"/>')
+        svg.raw(f'<circle cx="{px+15:.1f}" cy="28" r="4.5" fill="{t["live"]}"/>')
+        svg.text(px + 26, 33, 'LIVE', 'LLMono', 500, 14, t['live'], ls=1.4)
     maxw = W - 2 * P
-    size = 44
-    while width(c['title'], 'LLDisplay', 500, size, -0.01 * size) > maxw and size > 32: size -= 2
-    svg.text(P - 1, 96, c['title'], 'LLDisplay', 500, size, t['title'], ls=-0.01 * size)
-    lines = wrap(c['desc'], 'LLText', 400, 26, maxw)
+    size = 36
+    while width(c['title'], 'LLDisplay', 500, size, -0.01 * size) > maxw and size > 26: size -= 2
+    svg.text(P - 1, 78, c['title'], 'LLDisplay', 500, size, t['title'], ls=-0.01 * size)
+    lines = wrap(c['desc'], 'LLText', 400, 21, maxw)
     assert len(lines) <= 2, c['id']
     for i, ln in enumerate(lines):
-        svg.text(P, 134 + i * 32, ln, 'LLText', 400, 26, t['desc'])
-    ls_ = 18
-    while width(c['link'], 'LLMono', 500, ls_, 0.3) > maxw - 26 and ls_ > 14: ls_ -= 1
-    svg.text(P, 200 if len(lines) > 1 else 180, c["link"], 'LLMono', 500, ls_, t['link'], ls=0.3)
-    lx = P + width(c['link'], 'LLMono', 500, ls_, 0.3) + 10
-    svg.raw(arrow(lx, (200 if len(lines) > 1 else 180) - 1, t['link'], ls_ / 24))
+        svg.text(P, 108 + i * 26, ln, 'LLText', 400, 21, t['desc'])
+    ly = 156 if len(lines) > 1 else 142
+    ls_ = 15
+    while width(c['link'], 'LLMono', 500, ls_, 0.3) > maxw - 22 and ls_ > 12: ls_ -= 1
+    svg.text(P, ly, c["link"], 'LLMono', 500, ls_, t['link'], ls=0.3)
+    lx = P + width(c['link'], 'LLMono', 500, ls_, 0.3) + 8
+    svg.raw(arrow(lx, ly - 1, t['link'], ls_ / 24))
     return svg.out()
 
 def header(h, theme):
@@ -143,12 +144,12 @@ def header(h, theme):
 
 def header_compact(h, theme):
     """Slim desktop heading: number, gold rule and eyebrow only. Phones get the full header()."""
-    t = THEME[theme]; W, H = 1000, 58
+    t = THEME[theme]; W, H = 1000, 48
     svg = SVG(W, H, f"{h['num']} {h['eyebrow']}", h['title'])
-    svg.text(2, 38, h['num'], 'LLMono', 500, 26, t['num'], ls=1.2)
-    nx = 2 + width(h['num'], 'LLMono', 500, 26, 1.2) + 18
-    svg.raw(f'<rect x="{nx:.1f}" y="27.5" width="48" height="4" rx="2" fill="{GOLD}"/>')
-    svg.text(nx + 68, 38, h['eyebrow'].upper(), 'LLText', 600, 25, t['eyebrow'], ls=5.0)
+    svg.text(2, 31, h['num'], 'LLMono', 500, 21, t['num'], ls=1.0)
+    nx = 2 + width(h['num'], 'LLMono', 500, 21, 1.0) + 14
+    svg.raw(f'<rect x="{nx:.1f}" y="22.5" width="36" height="3" rx="1.5" fill="{GOLD}"/>')
+    svg.text(nx + 52, 31, h['eyebrow'].upper(), 'LLText', 600, 20, t['eyebrow'], ls=4.0)
     svg.raw(f'<rect x="0" y="{H-1.5}" width="{W}" height="1.5" fill="{t["line"]}"/>')
     return svg.out()
 
