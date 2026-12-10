@@ -14,11 +14,11 @@ URL = {
     'assets': GH + 'liberland/assets', 'data': GH + 'liberland/data',
 }
 
+MOBILE = '(max-width: 767px)'
+
 def pic(stem, width, alt):
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{stem}-dark.png">'
             f'<img src="assets/{stem}-light.png" width="{width}" alt="{alt}"></picture>')
-
-MOBILE = '(max-width: 767px)'
 
 def header(hid, anchor):
     # Phones get the full heading (title + description); wider screens only the slim eyebrow line.
@@ -33,7 +33,12 @@ def header(hid, anchor):
 def card(cid):
     c = C[cid]; w = '100%' if c.get('full') else '49.3%'
     alt = f'{c["title"]}: {c["desc"]}' + (' (Live)' if c.get('live') else '')
-    return f'<a href="{URL[cid]}">{pic("c-" + cid, w, alt)}</a>'
+    s = 'assets/c-' + cid
+    return (f'<a href="{URL[cid]}"><picture>'
+            f'<source media="{MOBILE} and (prefers-color-scheme: dark)" srcset="{s}-dark.png">'
+            f'<source media="{MOBILE}" srcset="{s}-light.png">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="{s}-compact-dark.png">'
+            f'<img src="{s}-compact-light.png" width="{w}" alt="{alt}"></picture></a>')
 
 def grid(*ids):
     rows, half = [], []

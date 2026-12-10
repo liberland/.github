@@ -100,6 +100,33 @@ def card(c, theme, full=False):
     svg.raw(arrow(lx, 281, t['link'], ls_ / 24))
     return svg.out()
 
+def card_compact(c, theme, full=False):
+    """Desktop card: same width as card(), shorter and with smaller text. Phones get card()."""
+    t = THEME[theme]; W, H = (1216 if full else 600), 220; P = 34
+    svg = SVG(W, H, c['title'], f"{c['desc']} ({c['link']})")
+    svg.raw(f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="18" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+    svg.raw(f'<rect x="{P}" y="32" width="28" height="3.5" rx="1.75" fill="{GOLD}"/>')
+    svg.text(P + 40, 39, c['eyebrow'].upper(), 'LLMono', 500, 17, t['eyebrow'], ls=1.6)
+    if c.get('live'):
+        lw = width('LIVE', 'LLMono', 500, 16, 1.6); pw = lw + 48; px = W - P - pw
+        svg.raw(f'<rect x="{px:.1f}" y="19" width="{pw:.1f}" height="32" rx="16" fill="none" stroke="{t["live"]}" stroke-opacity=".6" stroke-width="1.5"/>')
+        svg.raw(f'<circle cx="{px+18:.1f}" cy="35" r="5" fill="{t["live"]}"/>')
+        svg.text(px + 30, 40.5, 'LIVE', 'LLMono', 500, 16, t['live'], ls=1.6)
+    maxw = W - 2 * P
+    size = 44
+    while width(c['title'], 'LLDisplay', 500, size, -0.01 * size) > maxw and size > 32: size -= 2
+    svg.text(P - 1, 96, c['title'], 'LLDisplay', 500, size, t['title'], ls=-0.01 * size)
+    lines = wrap(c['desc'], 'LLText', 400, 26, maxw)
+    assert len(lines) <= 2, c['id']
+    for i, ln in enumerate(lines):
+        svg.text(P, 134 + i * 32, ln, 'LLText', 400, 26, t['desc'])
+    ls_ = 18
+    while width(c['link'], 'LLMono', 500, ls_, 0.3) > maxw - 26 and ls_ > 14: ls_ -= 1
+    svg.text(P, 200 if len(lines) > 1 else 180, c["link"], 'LLMono', 500, ls_, t['link'], ls=0.3)
+    lx = P + width(c['link'], 'LLMono', 500, ls_, 0.3) + 10
+    svg.raw(arrow(lx, (200 if len(lines) > 1 else 180) - 1, t['link'], ls_ / 24))
+    return svg.out()
+
 def header(h, theme):
     t = THEME[theme]; W = 1000
     lines = wrap(h['desc'], 'LLText', 400, 31, W - 4)
@@ -134,4 +161,5 @@ if __name__ == '__main__':
     for c in spec['cards']:
         for th in THEME:
             open(f"{out}/c-{c['id']}-{th}.svg", 'w').write(card(c, th, c.get('full', False)))
+            open(f"{out}/c-{c['id']}-compact-{th}.svg", 'w').write(card_compact(c, th, c.get('full', False)))
     print('ok')
