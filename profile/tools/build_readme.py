@@ -10,7 +10,7 @@ URL = {
     'middleware': GH + 'liberland/liberland-blockchain-middleware', 'elections': GH + 'liberland/Elections-Explorer',
     'lldpay': GH + 'liberland/LLDPaymentGatewayforWordPress',
     'site': 'https://liberlandlimited.com/', 'votula': 'https://votula.ll.land/', 'fasto': 'https://fasto.ll.land/',
-    'christmas': 'https://christmas.ll.land/', 'anniversary': 'https://anniversary.ll.land/',
+    'libercom': 'https://libercom.ll.land/', 'christmas': 'https://christmas.ll.land/', 'anniversary': 'https://anniversary.ll.land/',
     'assets': GH + 'liberland/assets', 'data': GH + 'liberland/data',
 }
 
@@ -18,9 +18,17 @@ def pic(stem, width, alt):
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{stem}-dark.png">'
             f'<img src="assets/{stem}-light.png" width="{width}" alt="{alt}"></picture>')
 
+MOBILE = '(max-width: 767px)'
+
 def header(hid, anchor):
-    h = H[hid]
-    return (f'<a id="{anchor}"></a>\n<p>{pic("h-" + hid, "100%", h["num"] + " · " + h["eyebrow"] + ": " + h["title"] + " " + h["desc"])}</p>')
+    # Phones get the full heading (title + description); wider screens only the slim eyebrow line.
+    h = H[hid]; s = 'assets/h-' + hid
+    alt = h["num"] + " · " + h["eyebrow"] + ": " + h["title"] + " " + h["desc"]
+    return (f'<a id="{anchor}"></a>\n<p><picture>'
+            f'<source media="{MOBILE} and (prefers-color-scheme: dark)" srcset="{s}-dark.png">'
+            f'<source media="{MOBILE}" srcset="{s}-light.png">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="{s}-compact-dark.png">'
+            f'<img src="{s}-compact-light.png" width="100%" alt="{alt}"></picture></p>')
 
 def card(cid):
     c = C[cid]; w = '100%' if c.get('full') else '49.3%'
@@ -66,7 +74,9 @@ This is the official GitHub organisation of the **Free Republic of Liberland**. 
 <br>
 
 {header("web", "websites")}
-{grid("site", "votula", "fasto", "christmas", "anniversary")}
+{grid("site", "votula", "libercom", "christmas", "anniversary")}
+
+Also built here: [FASTO](https://fasto.ll.land/) · formaldehyde-free furniture, renovations and zomes.
 
 <br>
 

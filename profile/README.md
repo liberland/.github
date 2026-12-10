@@ -15,7 +15,7 @@ This is the official GitHub organisation of the **Free Republic of Liberland**. 
 <br>
 
 <a id="legislation"></a>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-law-dark.png"><img src="assets/h-law-light.png" width="100%" alt="01 · Legislation & documents: The law, in the open. The Constitution, laws, regulations and ministry documents, with their full history."></picture></p>
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/h-law-dark.png"><source media="(max-width: 767px)" srcset="assets/h-law-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/h-law-compact-dark.png"><img src="assets/h-law-compact-light.png" width="100%" alt="01 · Legislation & documents: The law, in the open. The Constitution, laws, regulations and ministry documents, with their full history."></picture></p>
 <p>
 <a href="https://github.com/liberland/Constitution"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-constitution-dark.png"><img src="assets/c-constitution-light.png" width="49.3%" alt="Constitution: The Constitution of Liberland, from draft to text."></picture></a>
 <a href="https://github.com/liberland/laws"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-laws-dark.png"><img src="assets/c-laws-light.png" width="49.3%" alt="Laws: Interim laws and the laws adopted in referenda."></picture></a>
@@ -28,7 +28,7 @@ This is the official GitHub organisation of the **Free Republic of Liberland**. 
 <br>
 
 <a id="blockchain"></a>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-chain-dark.png"><img src="assets/h-chain-light.png" width="100%" alt="02 · Blockchain: The Liberland Blockchain. Run crypto businesses under Liberland law, within the jurisdiction of Liberland courts."></picture></p>
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/h-chain-dark.png"><source media="(max-width: 767px)" srcset="assets/h-chain-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/h-chain-compact-dark.png"><img src="assets/h-chain-compact-light.png" width="100%" alt="02 · Blockchain: The Liberland Blockchain. Run crypto businesses under Liberland law, within the jurisdiction of Liberland courts."></picture></p>
 <p>
 <a href="https://github.com/liberland/liberland_substrate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-node-dark.png"><img src="assets/c-node-light.png" width="49.3%" alt="Node: The Substrate node of the Liberland Network."></picture></a>
 <a href="https://github.com/liberland/liberland_frontend"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-frontend-dark.png"><img src="assets/c-frontend-light.png" width="49.3%" alt="Frontend: The web frontend for the Liberland Blockchain."></picture></a>
@@ -42,21 +42,23 @@ This is the official GitHub organisation of the **Free Republic of Liberland**. 
 <br>
 
 <a id="websites"></a>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-web-dark.png"><img src="assets/h-web-light.png" width="100%" alt="03 · Websites: Built here, live everywhere. Each site has its own repository and publishes itself to GitHub Pages on every push."></picture></p>
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/h-web-dark.png"><source media="(max-width: 767px)" srcset="assets/h-web-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/h-web-compact-dark.png"><img src="assets/h-web-compact-light.png" width="100%" alt="03 · Websites: Built here, live everywhere. Each site has its own repository and publishes itself to GitHub Pages on every push."></picture></p>
 <p><a href="https://liberlandlimited.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-site-dark.png"><img src="assets/c-site-light.png" width="100%" alt="liberlandlimited.com: Membership, community and Danube experiences. (Live)"></picture></a></p>
 <p>
 <a href="https://votula.ll.land/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-votula-dark.png"><img src="assets/c-votula-light.png" width="49.3%" alt="Votula: Liberland’s blockchain and crypto branch. (Live)"></picture></a>
-<a href="https://fasto.ll.land/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-fasto-dark.png"><img src="assets/c-fasto-light.png" width="49.3%" alt="FASTO: Formaldehyde-free furniture, renovations, zomes. (Live)"></picture></a>
+<a href="https://libercom.ll.land/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-libercom-dark.png"><img src="assets/c-libercom-light.png" width="49.3%" alt="LiberCom: Free 1 GB of mobile data for citizens and e-residents. (Live)"></picture></a>
 </p>
 <p>
 <a href="https://christmas.ll.land/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-christmas-dark.png"><img src="assets/c-christmas-light.png" width="49.3%" alt="Christmas Gala: 18 December 2026, Le Palais, Prague. (Live)"></picture></a>
 <a href="https://anniversary.ll.land/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-anniversary-dark.png"><img src="assets/c-anniversary-light.png" width="49.3%" alt="12th Anniversary: 9–12 April 2027, Ark Village, Apatin. (Live)"></picture></a>
 </p>
 
+Also built here: [FASTO](https://fasto.ll.land/) · formaldehyde-free furniture, renovations and zomes.
+
 <br>
 
 <a id="symbols-and-data"></a>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-data-dark.png"><img src="assets/h-data-light.png" width="100%" alt="04 · Symbols & data: Symbols and open data. Official symbols and open datasets, free to reuse."></picture></p>
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/h-data-dark.png"><source media="(max-width: 767px)" srcset="assets/h-data-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/h-data-compact-dark.png"><img src="assets/h-data-compact-light.png" width="100%" alt="04 · Symbols & data: Symbols and open data. Official symbols and open datasets, free to reuse."></picture></p>
 <p>
 <a href="https://github.com/liberland/assets"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-assets-dark.png"><img src="assets/c-assets-light.png" width="49.3%" alt="Symbols: Official symbols of the Free Republic of Liberland."></picture></a>
 <a href="https://github.com/liberland/data"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-data-dark.png"><img src="assets/c-data-light.png" width="49.3%" alt="Open data: Open datasets about Liberland."></picture></a>
@@ -65,7 +67,7 @@ This is the official GitHub organisation of the **Free Republic of Liberland**. 
 <br>
 
 <a id="get-involved"></a>
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-involved-dark.png"><img src="assets/h-involved-light.png" width="100%" alt="05 · Get involved: Help build it. Report a problem, suggest an improvement or help with translations."></picture></p>
+<p><picture><source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/h-involved-dark.png"><source media="(max-width: 767px)" srcset="assets/h-involved-light.png"><source media="(prefers-color-scheme: dark)" srcset="assets/h-involved-compact-dark.png"><img src="assets/h-involved-compact-light.png" width="100%" alt="05 · Get involved: Help build it. Report a problem, suggest an improvement or help with translations."></picture></p>
 
 - **Found a mistake or have a suggestion?** Open an issue in the repository it concerns, for example [laws](https://github.com/liberland/laws/issues) or [docs](https://github.com/liberland/docs/issues).
 - **Want to contribute?** Fork the repository and open a pull request. Legal texts change only through Liberland’s legislative process; pull requests are welcome for typos, formatting and translations.

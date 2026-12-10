@@ -25,6 +25,7 @@
 
     {"id": "site",         "eyebrow": "liberland/site", "title": "liberlandlimited.com", "desc": "Membership, community and Danube experiences.", "link": "liberlandlimited.com", "live": true, "full": true},
     {"id": "votula",       "eyebrow": "liberland/votula", "title": "Votula", "desc": "Liberland’s blockchain and crypto branch.", "link": "votula.ll.land", "live": true},
+    {"id": "libercom",     "eyebrow": "liberland/Libercom", "title": "LiberCom", "desc": "Free 1 GB of mobile data for citizens and e-residents.", "link": "libercom.ll.land", "live": true},
     {"id": "fasto",        "eyebrow": "liberland/fasto", "title": "FASTO", "desc": "Formaldehyde-free furniture, renovations, zomes.", "link": "fasto.ll.land", "live": true},
     {"id": "christmas",    "eyebrow": "liberland/christmas", "title": "Christmas Gala", "desc": "18 December 2026, Le Palais, Prague.", "link": "christmas.ll.land", "live": true},
     {"id": "anniversary",  "eyebrow": "liberland/anniversary", "title": "12th Anniversary", "desc": "9–12 April 2027, Ark Village, Apatin.", "link": "anniversary.ll.land", "live": true},

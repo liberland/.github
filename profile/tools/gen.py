@@ -114,11 +114,23 @@ def header(h, theme):
         svg.text(2, 180 + i * 42, ln, 'LLText', 400, 31, t['desc'])
     return svg.out()
 
+def header_compact(h, theme):
+    """Slim desktop heading: number, gold rule and eyebrow only. Phones get the full header()."""
+    t = THEME[theme]; W, H = 1000, 58
+    svg = SVG(W, H, f"{h['num']} {h['eyebrow']}", h['title'])
+    svg.text(2, 38, h['num'], 'LLMono', 500, 26, t['num'], ls=1.2)
+    nx = 2 + width(h['num'], 'LLMono', 500, 26, 1.2) + 18
+    svg.raw(f'<rect x="{nx:.1f}" y="27.5" width="48" height="4" rx="2" fill="{GOLD}"/>')
+    svg.text(nx + 68, 38, h['eyebrow'].upper(), 'LLText', 600, 25, t['eyebrow'], ls=5.0)
+    svg.raw(f'<rect x="0" y="{H-1.5}" width="{W}" height="1.5" fill="{t["line"]}"/>')
+    return svg.out()
+
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     for h in spec['headers']:
         for th in THEME:
             open(f"{out}/h-{h['id']}-{th}.svg", 'w').write(header(h, th))
+            open(f"{out}/h-{h['id']}-compact-{th}.svg", 'w').write(header_compact(h, th))
     for c in spec['cards']:
         for th in THEME:
             open(f"{out}/c-{c['id']}-{th}.svg", 'w').write(card(c, th, c.get('full', False)))
